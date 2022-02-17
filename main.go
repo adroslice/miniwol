@@ -2,50 +2,35 @@ package main
 
 import (
 	"fmt"
-	"net"
+	"log"
+	"miniwol/config"
+	"miniwol/web"
+	"os"
+
+	"golang.org/x/crypto/bcrypt"
 )
 
 func main() {
-	macStr := "" // Target Computers MAC Address
-
-	// Get a binary representation of that MAC Address
-	mac, err := net.ParseMAC(macStr)
-	if err != nil {
-		panic(err)
+	if len(os.Args) < 2 {
+		os.Args = append(os.Args, "")
 	}
-
-	// Construct the Magic Packet
-	packet := make([]byte, 102)
-	index := 0
-	for i := 0; i < 6; i++ {
-		packet[index] = 0xFF
-		index++
-	}
-	for i := 0; i < 16; i++ {
-		for j := 0; j < 6; j++ {
-			packet[index] = mac[j]
-			index++
+	switch os.Args[1] {
+	case "setpass":
+		passHash, err := bcrypt.GenerateFromPassword([]byte(os.Args[2]), bcrypt.DefaultCost)
+		if err != nil {
+			log.Fatal(err)
 		}
+		config.Config.PassHash = string(passHash)
+		err = config.Save()
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("Successfully set password")
+	case "web":
+		fallthrough
+	case "":
+		log.Fatal(web.Run())
+	default:
+		fmt.Println("Unknown subcommand", os.Args[1])
 	}
-
-	localAddr, err := net.ResolveUDPAddr("udp4", ":9")
-	if err != nil {
-		panic(err)
-	}
-
-	broadcastAddr, err := net.ResolveUDPAddr("udp4", "255.255.255.255:9") // General Broadcast
-	// broadcastAddr, err := net.ResolveUDPAddr("udp4", "192.168.178.255:9") // Broadcast on most home networks
-	if err != nil {
-		panic(err)
-	}
-
-	conn, err := net.DialUDP("udp4", localAddr, broadcastAddr)
-	if err != nil {
-		panic(err)
-	}
-
-	defer conn.Close()
-	conn.Write(packet)
-
-	fmt.Println("Successfully sent magic packet")
 }
