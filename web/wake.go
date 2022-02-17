@@ -1,6 +1,7 @@
 package web
 
 import (
+	"fmt"
 	"miniwol/config"
 	"miniwol/lib"
 	"net/http"
@@ -12,8 +13,8 @@ func wake(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	for _, device := range config.Config.Device {
-		if r.FormValue("alias") == device.Alias {
+	for i, device := range config.Config.Device {
+		if r.FormValue("alias") == device.Alias && r.FormValue("index") == fmt.Sprint(i) {
 			if !strings.Contains(device.IP, ":") {
 				device.IP += ":9"
 			}

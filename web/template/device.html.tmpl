@@ -5,14 +5,15 @@
     <th>IP/Broadcast</th>
     <th>Actions</th>
   </tr>
-  {{range .}}
+  {{range $i, $d := .}}
     <tr>
-      <td>{{.Alias}}</td>
-      <td>{{.MAC}}</td>
-      <td>{{.IP}}</td>
+      <td>{{$d.Alias}}</td>
+      <td>{{$d.MAC}}</td>
+      <td>{{$d.IP}}</td>
       <td>
         <form action="/wake" method="post">
-          <input type="text" name="alias" value="{{.Alias}}" hidden>
+          <input type="text" name="index" value="{{$i}}" hidden>
+          <input type="text" name="alias" value="{{$d.Alias}}" hidden>
           <input type="submit" value="Wake">
         </form>
       </td>
