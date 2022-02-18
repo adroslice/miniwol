@@ -64,7 +64,7 @@ func Page(c echo.Context, code int, title string, page string, data interface{})
 func index(c echo.Context) error {
 	session, err := c.Cookie("session")
 	if err != nil || checkAuth(session.Value) != nil {
-		return Page(c, 401, "Login", "login.html.tmpl", nil)
+		return Page(c, 200, "Login", "login.html.tmpl", nil)
 	} else {
 		return Page(c, 200, "Device", "device.html.tmpl", config.Config)
 	}
