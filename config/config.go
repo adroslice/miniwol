@@ -14,9 +14,10 @@ type Device struct {
 }
 
 type config struct {
-	Server   string
-	PassHash string
-	Device   []Device
+	Server     string
+	PassHash   string
+	SessionTTL float64
+	Device     []Device
 }
 
 var Config config
@@ -25,7 +26,8 @@ var configPath string
 
 func init() {
 	Config = config{
-		Server: ":8080",
+		Server:     ":8080",
+		SessionTTL: 1440,
 	}
 
 	// Locations to look for a config file for
