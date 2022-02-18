@@ -1,0 +1,11 @@
+[Unit]
+Description=Small web server to send Wake-on-LAN requests to its local network
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/miniwol
+
+# User=miniwol
+
+[Install]
+WantedBy=multi-user.target
