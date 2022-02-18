@@ -23,5 +23,6 @@ go.work
 
 # Custom
 config.toml
+miniwol
 
 !example/**

@@ -6,11 +6,12 @@ import (
 	"errors"
 	"fmt"
 	"html/template"
-	"miniwol/config"
-	"miniwol/lib"
 	"net/http"
 	"strings"
 	"time"
+
+	"git.ulra.eu/adro/miniwol/config"
+	"git.ulra.eu/adro/miniwol/lib"
 
 	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"

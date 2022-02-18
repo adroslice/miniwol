@@ -1,4 +1,4 @@
-module miniwol
+module git.ulra.eu/adro/miniwol
 
 go 1.17
 

@@ -3,9 +3,10 @@ package main
 import (
 	"fmt"
 	"log"
-	"miniwol/config"
-	"miniwol/web"
 	"os"
+
+	"git.ulra.eu/adro/miniwol/config"
+	"git.ulra.eu/adro/miniwol/web"
 
 	"golang.org/x/crypto/bcrypt"
 )
