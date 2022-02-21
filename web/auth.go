@@ -5,7 +5,11 @@ import (
 	"net/http"
 	"time"
 
+	"git.ulra.eu/adro/miniwol/config"
+
+	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"
+	"golang.org/x/crypto/bcrypt"
 )
 
 var sessions map[string]time.Time
@@ -38,4 +42,34 @@ func withAuth(handler echo.HandlerFunc) echo.HandlerFunc {
 		}
 		return handler(c)
 	}
+}
+
+// Handlers
+func auth(c echo.Context) error {
+	password := c.FormValue("Password")
+	if bcrypt.CompareHashAndPassword([]byte(config.Config.PassHash), []byte(password)) != nil {
+		return c.String(401, "Wrong Password")
+	}
+	token := uuid.New().String()
+	sessions[token] = time.Now().Add(time.Second * time.Duration(config.Config.SessionTTL*60))
+	c.SetCookie(&http.Cookie{
+		Name:     "session",
+		Value:    token,
+		Path:     "/",
+		Secure:   true,
+		HttpOnly: true,
+		SameSite: http.SameSiteStrictMode,
+		Expires:  sessions[token],
+	})
+	return c.Redirect(http.StatusSeeOther, "/")
+}
+
+func deauth(c echo.Context) error {
+	session, err := c.Cookie("session")
+	if err != nil {
+		return err
+	}
+
+	delete(sessions, session.Value)
+	return c.Redirect(http.StatusSeeOther, "/")
 }

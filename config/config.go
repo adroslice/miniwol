@@ -8,16 +8,16 @@ import (
 )
 
 type Device struct {
-	Alias string
-	MAC   string
-	IP    string
+	Alias string `form:"Alias"`
+	MAC   string `form:"MAC"`
+	IP    string `form:"IP"`
 }
 
 type config struct {
 	Server     string
 	PassHash   string
 	SessionTTL float64
-	Device     []Device
+	Devices    []Device
 }
 
 var Config config

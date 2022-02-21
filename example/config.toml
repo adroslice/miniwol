@@ -2,12 +2,12 @@ Server = ":8080" # The address the webserver should bind to
 PassHash = "$2a$10$I.26oCzkjZ8qwfhbmeYM3.kppBjxtPsxkeE1Y.ULjVvA1IBPcQP42" # "password"
 SessionTTL = 60  # How many minutes sessions last for
 
-[[Device]]
+[[Devices]]
   Alias = "SomeDevice"
   MAC = "DE-AD-BE-EF-F0-05" # Delimiter dashes/colons, upper/lowercase
   IP = "192.168.178.255"    # Broadcast for most home networks
 
-[[Device]]
+[[Devices]]
   Alias = "Another Device"
   MAC = ""
   IP = ""
