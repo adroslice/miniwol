@@ -28,6 +28,7 @@ func Run() error {
 
 	e.GET("/", index)
 	e.GET("/style.css", style)
+	e.GET("/favicon.ico", favicon)
 	e.POST("/auth", auth)
 	e.POST("/deauth", withAuth(deauth))
 	e.POST("/add", withAuth(add))
@@ -75,4 +76,8 @@ func style(c echo.Context) error {
 		return err
 	}
 	return c.Blob(200, "text/css", styleData)
+}
+
+func favicon(c echo.Context) error {
+	return c.NoContent(204)
 }

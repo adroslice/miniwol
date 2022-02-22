@@ -24,19 +24,21 @@
         <td>{{$d.Alias}}</td>
         <td>{{$d.MAC}}</td>
         <td>{{$d.IP}}</td>
-        <td class="actions">
-          <form action="/wake" method="post">
-            <input type="text" name="Alias" value="{{$d.Alias}}" hidden>
-            <input type="text" name="MAC" value="{{$d.MAC}}" hidden>
-            <input type="text" name="IP" value="{{$d.IP}}" hidden>
-            <input type="submit" value="Wake">
-          </form>
-          <form action="/remove" method="post">
-            <input type="text" name="Alias" value="{{$d.Alias}}" hidden>
-            <input type="text" name="MAC" value="{{$d.MAC}}" hidden>
-            <input type="text" name="IP" value="{{$d.IP}}" hidden>
-            <input type="submit" value="Remove">
-          </form>
+        <td>
+          <div class="actions">
+            <form action="/wake" method="post">
+              <input type="text" name="Alias" value="{{$d.Alias}}" hidden>
+              <input type="text" name="MAC" value="{{$d.MAC}}" hidden>
+              <input type="text" name="IP" value="{{$d.IP}}" hidden>
+              <input type="submit" value="Wake">
+            </form>
+            <form action="/remove" method="post">
+              <input type="text" name="Alias" value="{{$d.Alias}}" hidden>
+              <input type="text" name="MAC" value="{{$d.MAC}}" hidden>
+              <input type="text" name="IP" value="{{$d.IP}}" hidden>
+              <input type="submit" value="Remove">
+            </form>
+          </div>
         </td>
       </tr>
     {{end}}
@@ -63,10 +65,9 @@
   }
 
   .actions {
-    text-align: center;
-  }
-
-  .actions > form {
-    display: contents;
+    flex-flow: row wrap;
+    justify-content: center;
+    padding: 0;
+    gap: 0.5rem;
   }
 </style>
