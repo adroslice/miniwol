@@ -27,7 +27,7 @@ var configPath string
 func init() {
 	Config = config{
 		Server:     ":8080",
-		SessionTTL: 1440,
+		SessionTTL: 10,
 	}
 
 	// Locations to look for a config file for
