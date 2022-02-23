@@ -27,16 +27,12 @@
         <td>
           <div class="actions">
             <form action="/wake" method="post">
-              <input type="text" name="Alias" value="{{$d.Alias}}" hidden>
-              <input type="text" name="MAC" value="{{$d.MAC}}" hidden>
-              <input type="text" name="IP" value="{{$d.IP}}" hidden>
-              <input type="submit" value="Wake">
+              <input type="number" name="Index" value="{{$i}}" hidden>
+              <input type="submit" value="&#x23FB;" title="Wake">
             </form>
             <form action="/remove" method="post">
-              <input type="text" name="Alias" value="{{$d.Alias}}" hidden>
-              <input type="text" name="MAC" value="{{$d.MAC}}" hidden>
-              <input type="text" name="IP" value="{{$d.IP}}" hidden>
-              <input type="submit" value="Remove">
+              <input type="number" name="Index" value="{{$i}}" hidden>
+              <input type="submit" value="&#x1F5D1;" title="Delete">
             </form>
           </div>
         </td>
