@@ -38,11 +38,13 @@ func withAuth(handler echo.HandlerFunc) echo.HandlerFunc {
 	return func(c echo.Context) error {
 		session, err := c.Cookie("session")
 		// Redirect to login if session expired/invalid
-		if err != nil || checkAuth(session.Value) != nil {
-			return c.Redirect(http.StatusSeeOther, "/")
+		if !config.Config.SkipAuthentication {
+			if err != nil || checkAuth(session.Value) != nil {
+				return c.Redirect(http.StatusSeeOther, "/")
+			}
+			sessions[session.Value] = time.Now().Add(time.Second * time.Duration(config.Config.SessionTTL*60))
 		}
 		// Refresh session
-		sessions[session.Value] = time.Now().Add(time.Second * time.Duration(config.Config.SessionTTL*60))
 		return handler(c)
 	}
 }
@@ -67,6 +69,10 @@ func auth(c echo.Context) error {
 }
 
 func deauth(c echo.Context) error {
+	if config.Config.SkipAuthentication {
+		return nil
+	}
+
 	session, err := c.Cookie("session")
 	if err != nil {
 		return err

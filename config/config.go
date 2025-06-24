@@ -14,11 +14,12 @@ type Device struct {
 }
 
 type config struct {
-	Server        string
-	PassHash      string
-	SessionTTL    float64
-	StrictCookies bool
-	Devices       []Device
+	Server             string
+	PassHash           string
+	SessionTTL         float64
+	StrictCookies      bool
+	SkipAuthentication bool
+	Devices            []Device
 }
 
 var Config config

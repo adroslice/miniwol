@@ -52,7 +52,7 @@ func Page(c echo.Context, code int, title string, page string, auth bool, data i
 	}{
 		Title:   title,
 		Content: template.HTML(contentBuffer.String()),
-		Auth:    auth,
+		Auth:    auth && !config.Config.SkipAuthentication,
 	})
 	if err != nil {
 		return err
@@ -63,11 +63,10 @@ func Page(c echo.Context, code int, title string, page string, auth bool, data i
 // Handlers
 func index(c echo.Context) error {
 	session, err := c.Cookie("session")
-	if err != nil || checkAuth(session.Value) != nil {
+	if !config.Config.SkipAuthentication && (err != nil || checkAuth(session.Value) != nil) {
 		return Page(c, 200, "Login", "login.html", false, nil)
-	} else {
-		return Page(c, 200, "Devices", "device.html", true, config.Config)
 	}
+	return Page(c, 200, "Devices", "device.html", true, config.Config)
 }
 
 func style(c echo.Context) error {

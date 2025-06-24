@@ -1,14 +1,15 @@
-Server = ":8080" # The address the webserver should bind to
+Server = ":8080"                                                          # The address the webserver should bind to
 PassHash = "$2a$10$I.26oCzkjZ8qwfhbmeYM3.kppBjxtPsxkeE1Y.ULjVvA1IBPcQP42" # "password"
-SessionTTL = 10  # How many minutes sessions last for
-StrictCookies = true # Whether to use the strict cookie policy (HTTPS Only)
+SessionTTL = 10                                                           # How many minutes sessions last for
+StrictCookies = true                                                      # Whether to use the strict cookie policy (HTTPS Only)
+SkipAuthentication = false                                                # When set to true, this completely bypasses login for insecure access or SSO
 
 [[Devices]]
-  Alias = "SomeDevice"
-  MAC = "DE-AD-BE-EF-F0-05" # Delimiter dashes/colons, upper/lowercase
-  IP = "192.168.178.255"    # Broadcast for most home networks
+Alias = "SomeDevice"
+MAC = "DE-AD-BE-EF-F0-05" # Delimiter dashes/colons, upper/lowercase
+IP = "192.168.178.255"    # Broadcast for most home networks
 
 [[Devices]]
-  Alias = "Another Device"
-  MAC = ""
-  IP = ""
+Alias = "Another Device"
+MAC = ""
+IP = ""
