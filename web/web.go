@@ -30,10 +30,15 @@ func Run() error {
 	e.GET("/style.css", style)
 	e.GET("/favicon.ico", favicon)
 	e.POST("/auth", auth)
+	e.GET("/auth", auth)
 	e.POST("/deauth", withAuth(deauth))
+	e.GET("/deauth", withAuth(deauth))
 	e.POST("/add", withAuth(add))
+	e.GET("/add", withAuth(add))
+	e.GET("/wake", withAuth(wake))
 	e.POST("/wake", withAuth(wake))
 	e.POST("/remove", withAuth(remove))
+	e.GET("/remove", withAuth(remove))
 
 	return e.Start(config.Config.Server)
 }
